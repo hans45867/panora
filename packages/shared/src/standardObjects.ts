@@ -74,6 +74,24 @@ export enum TicketingObject {
     team = 'team',
     collection = 'collection',
 }
+export enum AtsObject {
+    activity = 'activity',
+    application = 'application',
+    attachment = 'attachment',
+    candidate = 'candidate',
+    department = 'department',
+    interview = 'interview',
+    jobinterviewstage = 'jobinterviewstage',
+    job = 'job',
+    offer = 'offer',
+    office = 'office',
+    rejectreason = 'rejectreason',
+    scorecard = 'scorecard',
+    tag = 'tag',
+    user = 'user',
+    eeocs = 'eeocs',
+}
+
 // Utility function to prepend prefix to enum values
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const prependPrefixToEnumValues = (prefix: string, enumObj: any) => {
@@ -85,6 +103,7 @@ export const standardObjects = [
     ...prependPrefixToEnumValues('ticketing', TicketingObject),
     ...prependPrefixToEnumValues('filestorage', FileStorageObject),
     ...prependPrefixToEnumValues('ecommerce', EcommerceObject),
+    ...prependPrefixToEnumValues('ats', AtsObject),
 ];
 
 export function getCrmCommonObjects(): string[] {
@@ -107,6 +126,10 @@ export function getMarketingAutomationCommonObjects(): string[] {
   return Object.values(MarketingAutomationObject);
 }
 
+export function getAtsCommonObjects(): string[] {
+  return Object.values(AtsObject);
+}
+
 export function getTicketingCommonObjects(): string[] {
   return Object.values(TicketingObject);
 }
@@ -126,6 +149,8 @@ export function getCommonObjectsForVertical(vertical: string): string[] {
       return getMarketingAutomationCommonObjects();
     case 'ticketing':
       return getTicketingCommonObjects();
+    case 'ats':
+      return getAtsCommonObjects();
     default:
       throw new Error(`Unknown vertical: ${vertical}`);
   }

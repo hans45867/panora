@@ -11,6 +11,7 @@ import { AccountingModule } from './accounting/accounting.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CrmModule } from './crm/crm.module';
+import { AtsModule } from './ats/ats.module';
 import { FileStorageModule } from './filestorage/filestorage.module';
 import { MarketingAutomationModule } from './marketingautomation/marketingautomation.module';
 import { CoreSharedModule } from '@@core/@core-services/module';
@@ -26,6 +27,7 @@ import path from 'path';
     FileStorageModule,
     EcommerceModule,
     CrmModule,
+    AtsModule,
     TicketingModule,
     ThrottlerModule.forRoot([
       {

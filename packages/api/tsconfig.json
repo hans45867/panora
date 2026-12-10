@@ -14,6 +14,7 @@
     "paths": {
       "@@core/*": ["src/@core/*"],
       "@crm/*": ["src/crm/*"],
+      "@ats/*": ["src/ats/*"],
       "@ticketing/*": ["src/ticketing/*"],
       "@filestorage/*": ["src/filestorage/*"],
       "@marketingautomation/*": ["src/marketingautomation/*"],

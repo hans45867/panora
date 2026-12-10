@@ -214,12 +214,34 @@ export class CoreSyncService {
         case ConnectorCategory.Ecommerce:
           await this.handleEcommerceSync(provider, linkedUserId);
           break;
+        case ConnectorCategory.Ats:
+          await this.handleAtsSync(provider, linkedUserId);
+          break;
         default:
           this.logger.warn(`Unsupported vertical: ${vertical}`);
       }
     } catch (error) {
       this.logger.error(`Error in initialSync: ${error.message}`, error);
       throw error;
+    }
+  }
+
+  // ATS: jobs and candidates first, so applications can link to them.
+  async handleAtsSync(provider: string, linkedUserId: string) {
+    for (const commonObject of ['job', 'candidate', 'application']) {
+      try {
+        await this.registry
+          .getService('ats', commonObject)
+          .syncForLinkedUser({
+            integrationId: provider,
+            linkedUserId: linkedUserId,
+          });
+      } catch (error) {
+        this.logger.error(
+          `ATS ${commonObject} sync failed: ${error.message}`,
+          error,
+        );
+      }
     }
   }
 

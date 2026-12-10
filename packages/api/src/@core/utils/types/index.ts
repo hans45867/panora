@@ -1,5 +1,6 @@
 import { AccountingObject, UnifiedAccounting } from '@accounting/@lib/@types';
 import { CrmObject, UnifiedCrm } from '@crm/@lib/@types';
+import { AtsObject, UnifiedAts } from '@ats/@lib/@types';
 import { EcommerceObject, UnifiedEcommerce } from '@ecommerce/@lib/@types';
 import {
   FileStorageObject,
@@ -18,7 +19,8 @@ export type Unified =
   | UnifiedFileStorage
   | UnifiedMarketingAutomation
   | UnifiedAccounting
-  | UnifiedEcommerce;
+  | UnifiedEcommerce
+  | UnifiedAts;
 
 export type UnifyReturnType = Unified | Unified[];
 
@@ -28,7 +30,8 @@ export type TargetObject =
   | FileStorageObject
   | MarketingAutomationObject
   | TicketingObject
-  | EcommerceObject;
+  | EcommerceObject
+  | AtsObject;
 
 export type StandardObject = TargetObject;
 

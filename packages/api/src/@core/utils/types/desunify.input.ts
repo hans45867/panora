@@ -1,4 +1,5 @@
 import { AccountingObjectInput } from './original/original.accounting';
+import { AtsObjectInput } from './original/original.ats';
 import { CrmObjectInput } from './original/original.crm';
 import { EcommerceObjectInput } from './original/original.ecommerce';
 import { FileStorageObjectInput } from './original/original.file-storage';
@@ -11,4 +12,5 @@ export type DesunifyReturnType =
   | MarketingAutomationObjectInput
   | AccountingObjectInput
   | FileStorageObjectInput
-  | EcommerceObjectInput;
+  | EcommerceObjectInput
+  | AtsObjectInput;

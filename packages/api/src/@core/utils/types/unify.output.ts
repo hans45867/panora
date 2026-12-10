@@ -1,4 +1,5 @@
 import { AccountingObjectOutput } from './original/original.accounting';
+import { AtsObjectOutput } from './original/original.ats';
 import { CrmObjectOutput } from './original/original.crm';
 import { EcommerceObjectOutput } from './original/original.ecommerce';
 import { FileStorageObjectOutput } from './original/original.file-storage';
@@ -11,4 +12,5 @@ export type UnifySourceType =
   | MarketingAutomationObjectOutput
   | AccountingObjectOutput
   | FileStorageObjectOutput
-  | EcommerceObjectOutput;
+  | EcommerceObjectOutput
+  | AtsObjectOutput;

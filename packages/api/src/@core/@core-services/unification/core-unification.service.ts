@@ -1,5 +1,6 @@
 import { AccountingObject } from '@accounting/@lib/@types';
 import { CrmObject } from '@crm/@lib/@types';
+import { AtsObject } from '@ats/@lib/@types';
 import { FileStorageObject } from '@filestorage/@lib/@types';
 import { MarketingAutomationObject } from '@marketingautomation/@lib/@types';
 import { Injectable } from '@nestjs/common';
@@ -65,6 +66,16 @@ export class CoreUnification {
             connectionId,
             customFieldMappings,
             extraParams,
+          });
+        case ConnectorCategory.Ats:
+          targetType_ = targetType as AtsObject;
+          const atsRegistry = this.registry.getService('ats');
+          return atsRegistry.unify({
+            sourceObject,
+            targetType_,
+            providerName,
+            connectionId,
+            customFieldMappings,
           });
         case ConnectorCategory.Accounting:
           targetType_ = targetType as AccountingObject;
@@ -154,6 +165,15 @@ export class CoreUnification {
           targetType_ = targetType as CrmObject;
           const crmRegistry = this.registry.getService('crm');
           return crmRegistry.desunify({
+            sourceObject,
+            targetType_,
+            providerName,
+            customFieldMappings,
+          });
+        case ConnectorCategory.Ats:
+          targetType_ = targetType as AtsObject;
+          const atsRegistryD = this.registry.getService('ats');
+          return atsRegistryD.desunify({
             sourceObject,
             targetType_,
             providerName,

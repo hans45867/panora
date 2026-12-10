@@ -112,7 +112,7 @@ export default function Page() {
     data_type: mapping.data_type,
   }))
 
-  const VERTICALS = verticals.filter((vertical) => !["marketingautomation", "productivity"].includes(vertical));
+  const VERTICALS = verticals.filter((vertical) => !["marketingautomation", "productivity", "ats"].includes(vertical));
 
   useEffect(() => {
     if (pullFrequencies) {

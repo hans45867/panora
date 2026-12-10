@@ -165,6 +165,18 @@ export class ConnectionsController {
       );
 
       res.redirect('/');
+
+      // API-key connections get no OAuth callback, so start the ATS initial
+      // sync here (other verticals keep their existing cron-only behaviour).
+      if (vertical.toLowerCase() === 'ats') {
+        this.triggerInitialCoreSync(vertical, providerName, linkedUserId).catch(
+          (e) =>
+            this.logger.error(
+              `ATS initial sync failed for ${providerName}: ${e.message}`,
+              e.stack,
+            ),
+        );
+      }
     } catch (error) {
       throw error;
     }

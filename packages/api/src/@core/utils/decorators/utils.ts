@@ -5,6 +5,8 @@ import {
   MARKETINGAUTOMATION_PROVIDERS,
   FILESTORAGE_PROVIDERS,
   ECOMMERCE_PROVIDERS,
+  ATS_PROVIDERS,
+  AtsObject,
   EcommerceObject,
   CrmObject,
   FileStorageObject,
@@ -31,6 +33,7 @@ export async function generatePanoraParamsSpec(spec: any) {
     ],
     filestorage: [FILESTORAGE_PROVIDERS, FileStorageObject],
     ecommerce: [ECOMMERCE_PROVIDERS, EcommerceObject],
+    ats: [ATS_PROVIDERS, AtsObject],
   };
 
   for (const [vertical, [providers, COMMON_OBJECTS]] of Object.entries(
