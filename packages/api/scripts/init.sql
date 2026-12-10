@@ -401,6 +401,7 @@ CREATE TABLE connector_sets
  id_connector_set uuid NOT NULL,
  crm_hubspot      boolean NULL,
  ats_greenhouse   boolean NULL,
+ ats_workday      boolean NULL,
  crm_zoho         boolean NULL,
  crm_attio        boolean NULL,
  crm_pipedrive    boolean NULL,

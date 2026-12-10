@@ -11,6 +11,8 @@ import { ConnectionUtils } from '@@core/connections/@utils';
 import { IngestDataService } from '@@core/@core-services/unification/ingest-data.service';
 import { AshbyService } from './services/ashby';
 import { GreenhouseService } from './services/greenhouse';
+import { WorkdayService } from './services/workday';
+import { WorkdayApplicationMapper } from './services/workday/mappers';
 import { GreenhouseApplicationMapper } from './services/greenhouse/mappers';
 
 import { BullQueueModule } from '@@core/@core-services/queues/queue.module';
@@ -35,10 +37,12 @@ import { Utils } from '@ats/@lib/@utils';
 
     AshbyApplicationMapper,
     GreenhouseApplicationMapper,
+    WorkdayApplicationMapper,
     Utils,
     /* PROVIDERS SERVICES */
     AshbyService,
     GreenhouseService,
+    WorkdayService,
   ],
   exports: [SyncService],
 })

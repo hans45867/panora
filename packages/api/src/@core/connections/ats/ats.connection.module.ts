@@ -6,6 +6,7 @@ import { ConnectionsStrategiesService } from '@@core/connections-strategies/conn
 import { Module } from '@nestjs/common';
 import { AtsConnectionsService } from './services/ats.connection.service';
 import { GreenhouseConnectionService } from './services/greenhouse/greenhouse.service';
+import { WorkdayConnectionService } from './services/workday/workday.service';
 import { ServiceRegistry } from './services/registry.service';
 
 @Module({
@@ -18,6 +19,7 @@ import { ServiceRegistry } from './services/registry.service';
     ConnectionsStrategiesService,
     //PROVIDERS SERVICES
     GreenhouseConnectionService,
+    WorkdayConnectionService,
   ],
   exports: [AtsConnectionsService],
 })

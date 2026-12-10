@@ -19,6 +19,20 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
           properties: ['client_id', 'client_secret']
         }
       },
+      'workday': {
+        urls: {
+          docsUrl: 'https://developer.workday.com/',
+          // Per tenant: https://{host}/ccx/api/recruiting/{version}/{tenant} (built at connect time)
+          apiUrl: '',
+        },
+        logoPath: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Workday_2024_logo.svg',
+        description: 'Sync & Create candidates, and sync job requisitions and applications (Workday REST)',
+        authStrategy: {
+          // API Client for Integrations + refresh token of an Integration System User
+          strategy: AuthStrategy.api_key,
+          properties: ['host', 'tenant', 'client_id', 'client_secret', 'refresh_token']
+        }
+      },
     },
     'crm': {
       'hubspot': {

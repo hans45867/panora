@@ -940,6 +940,7 @@ model connector_sets {
   id_connector_set           String     @id(map: "pk_project_connector") @db.Uuid
   crm_hubspot                Boolean?
   ats_greenhouse             Boolean?
+  ats_workday                Boolean?
   crm_zoho                   Boolean?
   crm_attio                  Boolean?
   crm_pipedrive              Boolean?

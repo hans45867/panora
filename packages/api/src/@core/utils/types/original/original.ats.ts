@@ -10,6 +10,15 @@ import {
   GreenhouseJobInput,
   GreenhouseJobOutput,
 } from '@ats/job/services/greenhouse/types';
+import {
+  WorkdayApplicationInput,
+  WorkdayApplicationOutput,
+} from '@ats/application/services/workday/types';
+import {
+  WorkdayCandidateInput,
+  WorkdayCandidateOutput,
+} from '@ats/candidate/services/workday/types';
+import { WorkdayJobInput, WorkdayJobOutput } from '@ats/job/services/workday/types';
 /* INPUT */
 
 import {
@@ -65,7 +74,8 @@ export type OriginalActivityInput = AshbyActivityInput;
 /* application */
 export type OriginalApplicationInput =
   | AshbyApplicationInput
-  | GreenhouseApplicationInput;
+  | GreenhouseApplicationInput
+  | WorkdayApplicationInput;
 
 /* attachment */
 export type OriginalAttachmentInput = AshbyAttachmentInput;
@@ -73,7 +83,8 @@ export type OriginalAttachmentInput = AshbyAttachmentInput;
 /* candidate */
 export type OriginalCandidateInput =
   | AshbyCandidateInput
-  | GreenhouseCandidateInput;
+  | GreenhouseCandidateInput
+  | WorkdayCandidateInput;
 
 /* department */
 export type OriginalDepartmentInput = AshbyDepartmentInput;
@@ -85,7 +96,10 @@ export type OriginalInterviewInput = AshbyInterviewInput;
 export type OriginalJobInterviewStageInput = AshbyJobInterviewStageInput;
 
 /* job */
-export type OriginalJobInput = AshbyJobInput | GreenhouseJobInput;
+export type OriginalJobInput =
+  | AshbyJobInput
+  | GreenhouseJobInput
+  | WorkdayJobInput;
 
 /* offer */
 export type OriginalOfferInput = AshbyOfferInput;
@@ -133,7 +147,8 @@ export type OriginalActivityOutput = AshbyActivityOutput;
 /* application */
 export type OriginalApplicationOutput =
   | AshbyApplicationOutput
-  | GreenhouseApplicationOutput;
+  | GreenhouseApplicationOutput
+  | WorkdayApplicationOutput;
 
 /* attachment */
 export type OriginalAttachmentOutput = AshbyAttachmentOutput;
@@ -141,7 +156,8 @@ export type OriginalAttachmentOutput = AshbyAttachmentOutput;
 /* candidate */
 export type OriginalCandidateOutput =
   | AshbyCandidateOutput
-  | GreenhouseCandidateOutput;
+  | GreenhouseCandidateOutput
+  | WorkdayCandidateOutput;
 
 /* department */
 export type OriginalDepartmentOutput = AshbyDepartmentOutput;
@@ -153,7 +169,10 @@ export type OriginalInterviewOutput = AshbyInterviewOutput;
 export type OriginalJobInterviewStageOutput = AshbyJobInterviewStageOutput;
 
 /* job */
-export type OriginalJobOutput = AshbyJobOutput | GreenhouseJobOutput;
+export type OriginalJobOutput =
+  | AshbyJobOutput
+  | GreenhouseJobOutput
+  | WorkdayJobOutput;
 
 
 /* offer */
