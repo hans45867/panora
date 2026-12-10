@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 import Modal from "@/components/magic-link/custom-modal";
+import AdminSetupPanel from "@/components/magic-link/admin-setup-panel";
+import { ADMIN_SETUP_GUIDES } from "@/components/magic-link/admin-setup-guides";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -31,7 +33,7 @@ import { categoriesVerticals } from "@panora/shared/src/categories";
 // ScoutM8 only offers CRM and ATS connectors on the magic link.
 const MAGIC_LINK_VERTICALS = ["crm", "ats"];
 import { ArrowLeft, ArrowLeftRight, Search, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Suspense } from "react";
 
@@ -333,6 +335,19 @@ const ProviderModal = () => {
     }
   };
 
+  // A link shared with an admin (…&provider=workday) opens straight on that
+  // provider's form, once the provider list for this project has loaded.
+  const autoOpenedProvider = useRef(false);
+  useEffect(() => {
+    const wanted = searchParamas.get("provider")?.toLowerCase();
+    if (!wanted || autoOpenedProvider.current || data.length === 0) return;
+    const match = data.find((p) => p.name.toLowerCase() === wanted);
+    if (match) {
+      autoOpenedProvider.current = true;
+      handleProviderSelect(match);
+    }
+  }, [data]);
+
   // Proper product names where the slug's capitalisation is not enough.
   const PROVIDER_DISPLAY_NAMES: Record<string, string> = {
     hubspot: "HubSpot",
@@ -442,7 +457,7 @@ const ProviderModal = () => {
 
       {/* Basic Auth Dialog */}
       <Dialog open={openBasicAuthDialog} onOpenChange={onCloseBasicAuthDialog}>
-        <DialogContent className="bg-white text-black rounded-lg shadow-lg max-w-md w-full p-0 overflow-hidden">
+        <DialogContent className="bg-white text-black rounded-lg shadow-lg max-w-md w-full p-0 overflow-hidden max-h-[90vh] overflow-y-auto">
           <div className="flex justify-between items-center p-4">
             <button
               onClick={() => onCloseBasicAuthDialog(false)}
@@ -478,6 +493,9 @@ const ProviderModal = () => {
                 </>
               )}
 
+            {ADMIN_SETUP_GUIDES[selectedProvider.provider] && (
+              <AdminSetupPanel provider={selectedProvider.provider} />
+            )}
             <form
               onSubmit={handleSubmit2(onBasicAuthSubmit)}
               className="w-full space-y-4"
@@ -486,33 +504,49 @@ const ProviderModal = () => {
                 selectedProvider.category !== "" &&
                 CONNECTORS_METADATA[selectedProvider.category][
                   selectedProvider.provider
-                ].authStrategy.properties?.map((fieldName: string) => (
+                ].authStrategy.properties?.map((fieldName: string) => {
+                  const fieldGuide =
+                    ADMIN_SETUP_GUIDES[selectedProvider.provider]?.fields?.[fieldName];
+                  return (
                   <div key={fieldName} className="space-y-1">
+                    {fieldGuide && (
+                      <label className="block text-sm font-medium text-gray-800">
+                        {fieldGuide.label}
+                      </label>
+                    )}
                     <Input
                       type={
+                        fieldGuide?.secret ||
                         fieldName.toLowerCase().includes("password")
                           ? "password"
                           : "text"
                       }
+                      autoComplete="off"
                       placeholder={
+                        fieldGuide?.placeholder ??
+                        fieldGuide?.label ??
                         fieldName.charAt(0).toUpperCase() + fieldName.slice(1)
                       }
                       className="w-full p-2 border border-gray-300 rounded-md"
                       {...register2(fieldName, {
-                        required: `${fieldName} is required`,
+                        required: `${fieldGuide?.label ?? fieldName} is required`,
                         minLength: {
                           value: 2,
-                          message: `${fieldName} must be at least 2 characters`,
+                          message: `${fieldGuide?.label ?? fieldName} must be at least 2 characters`,
                         },
                       })}
                     />
+                    {fieldGuide && (
+                      <p className="text-xs text-gray-500">{fieldGuide.help}</p>
+                    )}
                     {errors2[fieldName] && (
                       <p className="text-sm font-medium text-red-500">
                         {errors2[fieldName]?.message}
                       </p>
                     )}
                   </div>
-                ))}
+                  );
+                })}
               {domainFormats[selectedProvider.provider] && (
                 <p className="text-sm text-gray-500 mt-1 font-bold">
                   {domainFormats[selectedProvider.provider]}
