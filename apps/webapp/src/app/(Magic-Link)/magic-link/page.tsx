@@ -115,7 +115,11 @@ const ProviderModal = () => {
       });
     }
     if (typeof window !== "undefined") {
-      setCurrentURL(window.location.href);
+      // returnUrl is embedded in the OAuth state; some providers (e.g. HubSpot)
+      // truncate state at an "&", so keep only uniqueLink in it.
+      const returnUrl = new URL(window.location.pathname, window.location.origin);
+      if (uniqueId) returnUrl.searchParams.set("uniqueLink", uniqueId);
+      setCurrentURL(returnUrl.toString());
     }
   }, []);
 
