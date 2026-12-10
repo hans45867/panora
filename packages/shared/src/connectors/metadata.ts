@@ -4,7 +4,22 @@
 import { AuthStrategy, ProvidersConfig } from '../types';
 
 export const CONNECTORS_METADATA: ProvidersConfig = {
-    'ats': {},
+    'ats': {
+      'greenhouse': {
+        urls: {
+          docsUrl: 'https://harvestdocs.greenhouse.io/',
+          // Harvest API v3 (v1/v2 were retired by Greenhouse on 2026-08-31)
+          apiUrl: 'https://harvest.greenhouse.io/v3',
+        },
+        logoPath: 'https://www.google.com/s2/favicons?domain=greenhouse.com&sz=128',
+        description: 'Sync & Create candidates, and sync jobs and applications (Harvest API v3)',
+        authStrategy: {
+          // Harvest v3 custom integration: OAuth2 client credentials ("Harvest V3 (OAuth)" API credential)
+          strategy: AuthStrategy.api_key,
+          properties: ['client_id', 'client_secret']
+        }
+      },
+    },
     'crm': {
       'hubspot': {
         scopes: 'crm.objects.companies.read crm.objects.companies.write crm.objects.contacts.read crm.objects.contacts.write crm.objects.deals.read crm.objects.deals.write crm.objects.custom.read crm.objects.custom.write crm.objects.leads.read crm.objects.leads.write crm.objects.owners.read crm.objects.users.read crm.objects.users.write oauth sales-email-read',

@@ -10,6 +10,8 @@ import { WebhookService } from '@@core/@core-services/webhooks/panora-webhooks/w
 import { ConnectionUtils } from '@@core/connections/@utils';
 import { IngestDataService } from '@@core/@core-services/unification/ingest-data.service';
 import { AshbyService } from './services/ashby';
+import { GreenhouseService } from './services/greenhouse';
+import { GreenhouseApplicationMapper } from './services/greenhouse/mappers';
 
 import { BullQueueModule } from '@@core/@core-services/queues/queue.module';
 
@@ -32,9 +34,11 @@ import { Utils } from '@ats/@lib/@utils';
     IngestDataService,
 
     AshbyApplicationMapper,
+    GreenhouseApplicationMapper,
     Utils,
     /* PROVIDERS SERVICES */
     AshbyService,
+    GreenhouseService,
   ],
   exports: [SyncService],
 })

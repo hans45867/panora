@@ -10,6 +10,8 @@ import { ServiceRegistry } from './services/registry.service';
 import { SyncService } from './sync/sync.service';
 import { IngestDataService } from '@@core/@core-services/unification/ingest-data.service';
 import { AshbyService } from './services/ashby';
+import { GreenhouseService } from './services/greenhouse';
+import { GreenhouseCandidateMapper } from './services/greenhouse/mappers';
 
 import { BullQueueModule } from '@@core/@core-services/queues/queue.module';
 
@@ -37,7 +39,9 @@ import { AshbyCandidateMapper } from './services/ashby/mappers';
     Utils,
     /* PROVIDERS SERVICES */
     AshbyCandidateMapper,
+    GreenhouseCandidateMapper,
     AshbyService,
+    GreenhouseService,
   ],
   exports: [SyncService],
 })

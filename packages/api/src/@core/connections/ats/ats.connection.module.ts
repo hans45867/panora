@@ -5,6 +5,7 @@ import { WebhookService } from '@@core/@core-services/webhooks/panora-webhooks/w
 import { ConnectionsStrategiesService } from '@@core/connections-strategies/connections-strategies.service';
 import { Module } from '@nestjs/common';
 import { AtsConnectionsService } from './services/ats.connection.service';
+import { GreenhouseConnectionService } from './services/greenhouse/greenhouse.service';
 import { ServiceRegistry } from './services/registry.service';
 
 @Module({
@@ -15,7 +16,8 @@ import { ServiceRegistry } from './services/registry.service';
     EnvironmentService,
     ServiceRegistry,
     ConnectionsStrategiesService,
-    //PROVIDERS SERVICES (none yet)
+    //PROVIDERS SERVICES
+    GreenhouseConnectionService,
   ],
   exports: [AtsConnectionsService],
 })

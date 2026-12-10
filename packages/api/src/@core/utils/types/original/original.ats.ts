@@ -1,3 +1,15 @@
+import {
+  GreenhouseApplicationInput,
+  GreenhouseApplicationOutput,
+} from '@ats/application/services/greenhouse/types';
+import {
+  GreenhouseCandidateInput,
+  GreenhouseCandidateOutput,
+} from '@ats/candidate/services/greenhouse/types';
+import {
+  GreenhouseJobInput,
+  GreenhouseJobOutput,
+} from '@ats/job/services/greenhouse/types';
 /* INPUT */
 
 import {
@@ -51,13 +63,17 @@ import {
 export type OriginalActivityInput = AshbyActivityInput;
 
 /* application */
-export type OriginalApplicationInput = AshbyApplicationInput;
+export type OriginalApplicationInput =
+  | AshbyApplicationInput
+  | GreenhouseApplicationInput;
 
 /* attachment */
 export type OriginalAttachmentInput = AshbyAttachmentInput;
 
 /* candidate */
-export type OriginalCandidateInput = AshbyCandidateInput;
+export type OriginalCandidateInput =
+  | AshbyCandidateInput
+  | GreenhouseCandidateInput;
 
 /* department */
 export type OriginalDepartmentInput = AshbyDepartmentInput;
@@ -69,7 +85,7 @@ export type OriginalInterviewInput = AshbyInterviewInput;
 export type OriginalJobInterviewStageInput = AshbyJobInterviewStageInput;
 
 /* job */
-export type OriginalJobInput = AshbyJobInput;
+export type OriginalJobInput = AshbyJobInput | GreenhouseJobInput;
 
 /* offer */
 export type OriginalOfferInput = AshbyOfferInput;
@@ -115,13 +131,17 @@ export type AtsObjectInput =
 export type OriginalActivityOutput = AshbyActivityOutput;
 
 /* application */
-export type OriginalApplicationOutput = AshbyApplicationOutput;
+export type OriginalApplicationOutput =
+  | AshbyApplicationOutput
+  | GreenhouseApplicationOutput;
 
 /* attachment */
 export type OriginalAttachmentOutput = AshbyAttachmentOutput;
 
 /* candidate */
-export type OriginalCandidateOutput = AshbyCandidateOutput;
+export type OriginalCandidateOutput =
+  | AshbyCandidateOutput
+  | GreenhouseCandidateOutput;
 
 /* department */
 export type OriginalDepartmentOutput = AshbyDepartmentOutput;
@@ -133,7 +153,8 @@ export type OriginalInterviewOutput = AshbyInterviewOutput;
 export type OriginalJobInterviewStageOutput = AshbyJobInterviewStageOutput;
 
 /* job */
-export type OriginalJobOutput = AshbyJobOutput;
+export type OriginalJobOutput = AshbyJobOutput | GreenhouseJobOutput;
+
 
 /* offer */
 export type OriginalOfferOutput = AshbyOfferOutput;
