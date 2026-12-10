@@ -10,7 +10,7 @@ RUN apk update
 # Set pnpm
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+RUN corepack enable && corepack prepare pnpm@8.9.2 --activate
 
 WORKDIR /app
 RUN pnpm add -g turbo@1.13.4
@@ -43,7 +43,7 @@ ENV NEXT_PUBLIC_MAGIC_LINK_DOMAIN="${NEXT_PUBLIC_MAGIC_LINK_DOMAIN}"
 ENV NEXT_PUBLIC_WEBAPP_DOMAIN="${NEXT_PUBLIC_WEBAPP_DOMAIN}"
 ENV NEXT_PUBLIC_REDIRECT_WEBHOOK_INGRESS="${NEXT_PUBLIC_REDIRECT_WEBHOOK_INGRESS}"
 
-RUN corepack enable
+RUN corepack enable && corepack prepare pnpm@8.9.2 --activate
 
 WORKDIR /app
 
@@ -59,6 +59,10 @@ RUN pnpm install --shamefully-hoist
 
 # Build the project
 COPY --from=builder ./app/out/full/ .
-RUN pnpm run build
+#webapp depends on the api workspace; build it without pull-database.sh
+#(no database exists at image build time)
+RUN pnpm turbo run build --filter=@panora/shared
+RUN cd packages/api && npx prisma generate && npx nest build
+RUN cd apps/webapp && pnpm run build
 
 CMD cd /app/apps/webapp/ && pnpm run start

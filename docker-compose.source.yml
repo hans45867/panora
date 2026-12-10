@@ -2,7 +2,6 @@
 # use it to build locally instead of pulling pre-build images from cloud
 
 name: panora
-version: '3.8'
 
 services:
   postgres:
@@ -18,6 +17,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 30s
     volumes:
       - ./pg_data:/var/lib/postgresql/data
       - ./packages/api/scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -38,7 +38,7 @@ services:
       WEBHOOK_INGRESS: ${WEBHOOK_INGRESS}
       AXIOM_DATASET: ${AXIOM_DATASET}
       AXIOM_TOKEN: ${AXIOM_TOKEN}
-      REDIRECT_TUNNEL_INGRESS: "https://panora-contributors-redirect.rachid-7e5.workers.dev/http://localhost:3000"
+      REDIRECT_TUNNEL_INGRESS: ${REDIRECT_TUNNEL_INGRESS}
       JWT_SECRET: ${JWT_SECRET}
       SENTRY_ENABLED: ${SENTRY_ENABLED}
       SENTRY_DSN: ${SENTRY_DSN}
@@ -169,7 +169,7 @@ services:
       MICROSOFTDYNAMICSSALES_CRM_CLOUD_CLIENT_SECRET: ${MICROSOFTDYNAMICSSALES_CRM_CLOUD_CLIENT_SECRET}
       POSTHOG_HOST: "https://us.i.posthog.com"
       POSTHOG_KEY:  "phc_WhWJfNPOHAuWVdyTacGxrPa9JW54scnofA9KVEjFcFw"
-      PH_TELEMETRY: "TRUE"
+      PH_TELEMETRY: ${PH_TELEMETRY:-FALSE}
       SALESFORCE_CRM_CLOUD_CLIENT_ID: ${SALESFORCE_CRM_CLOUD_CLIENT_ID}
       SALESFORCE_CRM_CLOUD_CLIENT_SECRET: ${SALESFORCE_CRM_CLOUD_CLIENT_SECRET}
       OPENAI_API_KEY: ${OPENAI_API_KEY}

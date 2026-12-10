@@ -9,7 +9,7 @@ RUN apk update
 # Set pnpm
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+RUN corepack enable && corepack prepare pnpm@8.9.2 --activate
 
 WORKDIR /app
 RUN pnpm add -g turbo@1.13.4
@@ -24,7 +24,7 @@ RUN apk update
 # Set pnpm
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+RUN corepack enable && corepack prepare pnpm@8.9.2 --activate
 
 WORKDIR /app
  
@@ -37,8 +37,10 @@ RUN pnpm install
 # Build the project
 COPY --from=builder /app/out/full/ .
 #RUN pnpm turbo run build --filter=api...
-#avoid pulling from db
-RUN pnpm run build 
+#avoid pulling from db: no database exists at image build time, so generate the
+#Prisma client from the committed schema instead of running pull-database.sh
+RUN pnpm turbo run build --filter=@panora/shared
+RUN cd packages/api && npx prisma generate && npx nest build
 
 # ========================================================================
 FROM base AS runner

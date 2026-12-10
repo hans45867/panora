@@ -53,18 +53,36 @@ export const ZOHOLocations: ZohoUrlType = {
   },
 };
 
-function getDomainSuffix(url: string): string | null {
+// Only accept Zoho-owned https hosts when a region is not in ZOHOLocations
+// (e.g. accounts.zoho.sg / www.zohoapis.sg, accounts.zohocloud.ca).
+function zohoOrigin(url: string | undefined): string | null {
+  if (!url) return null;
   try {
-    const domain = new URL(url).hostname;
-    const parts = domain.split('.');
-    if (parts.length > 1) {
-      return parts[parts.length - 1];
+    const u = new URL(url);
+    if (u.protocol !== 'https:') return null;
+    if (!/(^|\.)(zoho|zohoapis|zohocloud)\.[a-z.]+$/i.test(u.hostname)) {
+      return null;
     }
-    return null;
-  } catch (error) {
-    console.error('Invalid URL:', error);
+    return u.origin;
+  } catch {
     return null;
   }
+}
+
+// Map a stored account_url (e.g. https://www.zohoapis.sg/crm) back to the
+// accounts server used for token refresh.
+function authBaseFromAccountUrl(accountUrl: string): string {
+  const origin = zohoOrigin(accountUrl);
+  if (!origin) {
+    throw new ReferenceError(`invalid zoho account_url ${accountUrl}`);
+  }
+  const known = Object.values(ZOHOLocations).find(
+    (l) => l.apiBase === origin,
+  );
+  if (known) return known.authBase;
+  const host = new URL(origin).hostname;
+  if (host === 'www.zohoapis.ca') return 'https://accounts.zohocloud.ca';
+  return `https://${host.replace(/^www\.zohoapis\./, 'accounts.zoho.')}`;
 }
 
 export interface ZohoOAuthResponse {
@@ -164,8 +182,16 @@ export class ZohoConnectionService extends AbstractBaseConnectionService {
         redirect_uri: REDIRECT_URI,
         code: code,
       });
-      //no refresh token
-      const authDomain = ZOHOLocations[location].authBase;
+      // Zoho sends `location` and `accounts-server` on multi-DC callbacks;
+      // fall back to accounts-server for regions not listed (e.g. sg).
+      const authDomain =
+        ZOHOLocations[location]?.authBase ??
+        zohoOrigin(opts['accounts-server']);
+      if (!authDomain) {
+        throw new ReferenceError(
+          `unsupported zoho location ${location} (accounts-server ${opts['accounts-server']})`,
+        );
+      }
       const res = await axios.post(
         `${authDomain}/oauth/v2/token`,
         formData.toString(),
@@ -181,7 +207,11 @@ export class ZohoConnectionService extends AbstractBaseConnectionService {
       const connection_token = uuidv4();
       const BASE_API_URL = (
         CONNECTORS_METADATA['crm']['zoho'].urls.apiUrl as DynamicApiUrl
-      )(ZOHOLocations[location].apiBase);
+      )(
+        zohoOrigin(data.api_domain) ??
+          ZOHOLocations[location]?.apiBase ??
+          authDomain.replace('://accounts.zoho.', '://www.zohoapis.'),
+      );
       if (isNotUnique) {
         db_res = await this.prisma.connections.update({
           where: {
@@ -256,9 +286,7 @@ export class ZohoConnectionService extends AbstractBaseConnectionService {
       });
 
       const res = await axios.post(
-        `${
-          ZOHOLocations[getDomainSuffix(account_url)].authBase
-        }/oauth/v2/token`,
+        `${authBaseFromAccountUrl(account_url)}/oauth/v2/token`,
         formData.toString(),
         {
           headers: {
