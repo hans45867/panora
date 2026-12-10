@@ -333,8 +333,16 @@ const ProviderModal = () => {
     }
   };
 
+  // Proper product names where the slug's capitalisation is not enough.
+  const PROVIDER_DISPLAY_NAMES: Record<string, string> = {
+    hubspot: "HubSpot",
+    microsoftdynamicssales: "Microsoft Dynamics 365 Sales",
+  };
   const formatProvider = (provider: string) => {
-    return provider.substring(0, 1).toUpperCase() + provider.substring(1);
+    return (
+      PROVIDER_DISPLAY_NAMES[provider.toLowerCase()] ??
+      provider.substring(0, 1).toUpperCase() + provider.substring(1)
+    );
   };
   const formatVertical = (vertical: string) => {
     switch (vertical) {
@@ -464,8 +472,7 @@ const ProviderModal = () => {
                   </div>
                   <h2 className="text-xl font-semibold mb-6 text-center">
                     Connect your{" "}
-                    {selectedProvider.provider.charAt(0).toUpperCase() +
-                      selectedProvider.provider.slice(1)}{" "}
+                    {formatProvider(selectedProvider.provider)}{" "}
                     Account
                   </h2>
                 </>

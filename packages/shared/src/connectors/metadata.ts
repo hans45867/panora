@@ -175,7 +175,7 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
           authBaseUrl: 'https://app.close.com/oauth2/authorize',
           apiUrl: 'https://api.close.com/api',
         },
-        logoPath: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEH77yPBUkStmoc1ZtgJS4XeBmQiaq_Q1vgF5oerOGbg&s',
+        logoPath: 'https://www.close.com/apple-touch-icon.png',
         description: 'Sync & Create contacts, deals, companies, notes, engagements, stages, tasks and users',
         authStrategy: {
           strategy: AuthStrategy.oauth2
@@ -286,7 +286,7 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
           authBaseUrl: (domain) => `https://${domain}.my.salesforce.com/services/oauth2/authorize`,
           apiUrl: (domain) => `https://${domain}.my.salesforce.com`,
         },
-        logoPath: 'https://www.google.com/s2/favicons?domain=salesforce.com&sz=128',
+        logoPath: 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg',
         description: 'Sync & Create contacts, deals, companies, notes, engagements, stages, tasks and users',
         active: true,
         authStrategy: {
