@@ -286,7 +286,7 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
           authBaseUrl: (domain) => `https://${domain}.my.salesforce.com/services/oauth2/authorize`,
           apiUrl: (domain) => `https://${domain}.my.salesforce.com`,
         },
-        logoPath: 'https://logos-world.net/wp-content/uploads/2020/10/Salesforce-Logo.png',
+        logoPath: 'https://www.google.com/s2/favicons?domain=salesforce.com&sz=128',
         description: 'Sync & Create contacts, deals, companies, notes, engagements, stages, tasks and users',
         active: true,
         authStrategy: {

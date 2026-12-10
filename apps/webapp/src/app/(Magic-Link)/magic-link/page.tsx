@@ -27,6 +27,9 @@ import {
   providersArray,
 } from "@panora/shared/src";
 import { categoriesVerticals } from "@panora/shared/src/categories";
+
+// ScoutM8 only offers CRM and ATS connectors on the magic link.
+const MAGIC_LINK_VERTICALS = ["crm", "ats"];
 import { ArrowLeft, ArrowLeftRight, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -132,10 +135,13 @@ const ProviderModal = () => {
 
   useEffect(() => {
     if (isProjectIdReady && connectorsForProject) {
-      const PROVIDERS =
+      const PROVIDERS = (
         selectedCategory == "All"
           ? providersArray()
-          : providersArray(selectedCategory);
+          : providersArray(selectedCategory)
+      ).filter((provider) =>
+        MAGIC_LINK_VERTICALS.includes(provider.vertical?.toLowerCase() ?? "")
+      );
       const getConnectorsToDisplay = () => {
         // First, check if the company selected custom connectors in the UI or not
         const unwanted_connectors = transformConnectorsStatus(
@@ -389,7 +395,9 @@ const ProviderModal = () => {
               >
                 All
               </SelectItem>
-              {categoriesVerticals.map((vertical) => (
+              {categoriesVerticals
+                .filter((vertical) => MAGIC_LINK_VERTICALS.includes(vertical))
+                .map((vertical) => (
                 <SelectItem
                   key={vertical}
                   value={vertical}
