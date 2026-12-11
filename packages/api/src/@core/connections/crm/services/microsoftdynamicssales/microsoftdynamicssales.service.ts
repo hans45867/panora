@@ -100,7 +100,13 @@ export class MicrosoftDynamicsSalesConnectionService extends AbstractBaseConnect
         },
       });
 
-      const REDIRECT_URI = `${this.env.getPanoraBaseUrl()}/connections/oauth/callback`;
+      // Must match the redirect the magic link used for authorize
+      // (selfhost: the HTTPS tunnel, as the magic link sends with local_redirect_uri_in_https)
+      const REDIRECT_URI = `${
+        this.env.getDistributionMode() == 'selfhost'
+          ? this.env.getTunnelIngress()
+          : this.env.getPanoraBaseUrl()
+      }/connections/oauth/callback`;
 
       const CREDENTIALS = (await this.cService.getCredentials(
         projectId,
@@ -187,7 +193,13 @@ export class MicrosoftDynamicsSalesConnectionService extends AbstractBaseConnect
   async handleTokenRefresh(opts: RefreshParams) {
     try {
       const { connectionId, refreshToken, projectId } = opts;
-      const REDIRECT_URI = `${this.env.getPanoraBaseUrl()}/connections/oauth/callback`;
+      // Must match the redirect the magic link used for authorize
+      // (selfhost: the HTTPS tunnel, as the magic link sends with local_redirect_uri_in_https)
+      const REDIRECT_URI = `${
+        this.env.getDistributionMode() == 'selfhost'
+          ? this.env.getTunnelIngress()
+          : this.env.getPanoraBaseUrl()
+      }/connections/oauth/callback`;
       const CREDENTIALS = (await this.cService.getCredentials(
         projectId,
         this.type,

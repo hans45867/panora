@@ -281,7 +281,8 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
         active: true,
         primaryColor: '#516EE2',
         options: {
-          end_user_domain: true
+          end_user_domain: true,
+          local_redirect_uri_in_https: true
         },
         authStrategy: {
           strategy: AuthStrategy.oauth2,

@@ -23,50 +23,55 @@ export class MicrosoftdynamicssalesContactMapper implements IContactMapper {
     ): Promise<MicrosoftdynamicssalesContactInput> {
 
 
+        // Unified input lists are optional: a contact with only a name/email must still export.
+        const emails = source.email_addresses ?? [];
+        const addresses = source.addresses ?? [];
+        const phones = source.phone_numbers ?? [];
+
         const result: MicrosoftdynamicssalesContactInput = {
             firstname: source.first_name,
             lastname: source.last_name,
             fullname: `${source.first_name} ${source.last_name}`,
         };
-        if (source.email_addresses[0]) {
-            result.emailaddress1 = source.email_addresses[0]?.email_address;
+        if (emails[0]) {
+            result.emailaddress1 = emails[0]?.email_address;
         }
-        if (source.email_addresses[1]) {
-            result.emailaddress2 = source.email_addresses[1]?.email_address;
+        if (emails[1]) {
+            result.emailaddress2 = emails[1]?.email_address;
         }
-        if (source.email_addresses[2]) {
-            result.emailaddress2 = source.email_addresses[2]?.email_address;
+        if (emails[2]) {
+            result.emailaddress3 = emails[2]?.email_address;
         }
-        if (source.addresses[0]) {
-            result.address1_line1 = source.addresses[0].street_1;
-            result.address1_city = source.addresses[0].city;
-            result.address1_country = source.addresses[0].country;
-            result.address1_stateorprovince = source.addresses[0].state;
-            result.address1_postalcode = source.addresses[0].postal_code;
+        if (addresses[0]) {
+            result.address1_line1 = addresses[0].street_1;
+            result.address1_city = addresses[0].city;
+            result.address1_country = addresses[0].country;
+            result.address1_stateorprovince = addresses[0].state;
+            result.address1_postalcode = addresses[0].postal_code;
         }
-        if (source.addresses[1]) {
-            result.address2_line1 = source.addresses[1].street_1;
-            result.address2_city = source.addresses[1].city;
-            result.address2_country = source.addresses[1].country;
-            result.address2_stateorprovince = source.addresses[1].state;
-            result.address2_postalcode = source.addresses[1].postal_code;
+        if (addresses[1]) {
+            result.address2_line1 = addresses[1].street_1;
+            result.address2_city = addresses[1].city;
+            result.address2_country = addresses[1].country;
+            result.address2_stateorprovince = addresses[1].state;
+            result.address2_postalcode = addresses[1].postal_code;
         }
-        if (source.addresses[2]) {
-            result.address3_line1 = source.addresses[2].street_1;
-            result.address3_city = source.addresses[2].city;
-            result.address3_country = source.addresses[2].country;
-            result.address3_stateorprovince = source.addresses[2].state;
-            result.address3_postalcode = source.addresses[2].postal_code;
+        if (addresses[2]) {
+            result.address3_line1 = addresses[2].street_1;
+            result.address3_city = addresses[2].city;
+            result.address3_country = addresses[2].country;
+            result.address3_stateorprovince = addresses[2].state;
+            result.address3_postalcode = addresses[2].postal_code;
         }
 
-        if (source.phone_numbers[0]) {
-            result.telephone1 = source.phone_numbers[0].phone_number;
+        if (phones[0]) {
+            result.telephone1 = phones[0].phone_number;
         }
-        if (source.phone_numbers[1]) {
-            result.telephone2 = source.phone_numbers[1].phone_number;
+        if (phones[1]) {
+            result.telephone2 = phones[1].phone_number;
         }
-        if (source.phone_numbers[2]) {
-            result.telephone3 = source.phone_numbers[2].phone_number;
+        if (phones[2]) {
+            result.telephone3 = phones[2].phone_number;
         }
 
 
