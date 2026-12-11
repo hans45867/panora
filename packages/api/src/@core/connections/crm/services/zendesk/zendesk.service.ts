@@ -100,7 +100,13 @@ export class ZendeskConnectionService extends AbstractBaseConnectionService {
         },
       });
 
-      const REDIRECT_URI = `${this.env.getPanoraBaseUrl()}/connections/oauth/callback`;
+      //reconstruct the redirect URI that was passed in the frontend it must be the same
+      // (selfhost: the HTTPS tunnel, as the magic link sends with local_redirect_uri_in_https)
+      const REDIRECT_URI = `${
+        this.env.getDistributionMode() == 'selfhost'
+          ? this.env.getTunnelIngress()
+          : this.env.getPanoraBaseUrl()
+      }/connections/oauth/callback`;
       const CREDENTIALS = (await this.cService.getCredentials(
         projectId,
         this.type,

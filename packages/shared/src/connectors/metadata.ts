@@ -88,6 +88,9 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
         description: 'Sync & Create contacts, deals, companies, notes, engagements, stages, tasks and users',
         authStrategy: {
           strategy: AuthStrategy.oauth2
+        },
+        options: {
+          local_redirect_uri_in_https: true
         }
       },
       'zoho': {
@@ -146,6 +149,9 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
         description: 'Sync & Create contacts, deals, companies, notes, engagements, stages, tasks and users',
         authStrategy: {
           strategy: AuthStrategy.oauth2
+        },
+        options: {
+          local_redirect_uri_in_https: true
         }
       },
       'accelo': { 
@@ -218,6 +224,9 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
         description: 'Sync & Create contacts, deals, companies, notes, engagements, stages, tasks and users',
         authStrategy: {
           strategy: AuthStrategy.oauth2
+        },
+        options: {
+          local_redirect_uri_in_https: true
         }
       },
       'copper': {
