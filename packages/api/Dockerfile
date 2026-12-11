@@ -40,7 +40,7 @@ COPY --from=builder /app/out/full/ .
 #avoid pulling from db: no database exists at image build time, so generate the
 #Prisma client from the committed schema instead of running pull-database.sh
 RUN pnpm turbo run build --filter=@panora/shared
-RUN cd packages/api && npx prisma generate && npx nest build
+RUN cd packages/api && npx prisma generate && NODE_OPTIONS=--max-old-space-size=2304 npx nest build
 
 # ========================================================================
 FROM base AS runner

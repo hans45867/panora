@@ -10,7 +10,7 @@ import {
   RefreshParams,
 } from '@@core/connections/@utils/types';
 import { PassthroughResponse } from '@@core/passthrough/types';
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import { ServiceRegistry } from '../registry.service';
 import {
@@ -89,7 +89,18 @@ export class WorkdayConnectionService extends AbstractBaseConnectionService {
         refresh_token: String(body?.refresh_token ?? '').trim(),
       };
       // Validate now, so wrong tenant details or credentials fail at connect time.
-      const token = await mintWorkdayToken(creds);
+      let token: Awaited<ReturnType<typeof mintWorkdayToken>>;
+      try {
+        token = await mintWorkdayToken(creds);
+      } catch (error) {
+        // Missing fields, a wrong host/tenant or rejected credentials are a
+        // client error, not a server error.
+        throw new BadRequestException(
+          `Could not connect to Workday with these tenant details: ${
+            (error as Error)?.message ?? error
+          }`,
+        );
+      }
       const stored = token.refresh_token
         ? { ...creds, refresh_token: token.refresh_token }
         : creds;

@@ -10,7 +10,7 @@ import {
   RefreshParams,
 } from '@@core/connections/@utils/types';
 import { PassthroughResponse } from '@@core/passthrough/types';
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { CONNECTORS_METADATA } from '@panora/shared';
 import { v4 as uuidv4 } from 'uuid';
 import { ServiceRegistry } from '../registry.service';
@@ -87,7 +87,17 @@ export class GreenhouseConnectionService extends AbstractBaseConnectionService {
         ...(body?.user_id ? { user_id: String(body.user_id).trim() } : {}),
       };
       // Validate the credentials now, so a bad client id/secret fails at connect time.
-      const token = await mintGreenhouseToken(creds);
+      let token: Awaited<ReturnType<typeof mintGreenhouseToken>>;
+      try {
+        token = await mintGreenhouseToken(creds);
+      } catch (error) {
+        // Missing or rejected credentials are a client error, not a server error.
+        throw new BadRequestException(
+          `Could not connect to Greenhouse with these credentials: ${
+            (error as Error)?.message ?? error
+          }`,
+        );
+      }
       const tokenData = {
         access_token: this.cryptoService.encrypt(token.access_token),
         refresh_token: this.cryptoService.encrypt(JSON.stringify(creds)),
