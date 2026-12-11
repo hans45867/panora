@@ -98,7 +98,8 @@ export class PipedriveService implements IEngagementService {
         },
       });
       //filter only calls
-      const finalData = resp.data.data.filter(
+      // Pipedrive returns data: null (not []) when there are no activities.
+      const finalData = (resp.data.data ?? []).filter(
         (item) => item.key_string == 'call',
       );
       this.logger.log(`Synced pipedrive engagements calls !`);
@@ -131,7 +132,8 @@ export class PipedriveService implements IEngagementService {
         },
       });
       //filter only calls
-      const finalData = resp.data.data.filter(
+      // Pipedrive returns data: null (not []) when there are no activities.
+      const finalData = (resp.data.data ?? []).filter(
         (item) => item.key_string == 'meeting',
       );
       this.logger.log(`Synced pipedrive engagements meetings !`);
@@ -164,7 +166,8 @@ export class PipedriveService implements IEngagementService {
         },
       });
       //filter only calls
-      const finalData = resp.data.data.filter(
+      // Pipedrive returns data: null (not []) when there are no activities.
+      const finalData = (resp.data.data ?? []).filter(
         (item) => item.key_string == 'email',
       );
       this.logger.log(`Synced pipedrive engagements emails !`);
