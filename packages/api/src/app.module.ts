@@ -46,7 +46,25 @@ import path from 'path';
           commit_id: process.env.GIT_COMMIT_ID,
         }),
         redact: {
-          paths: ["req.headers.authorization", 'path["req.headers.x-api-key"]', 'path["trace.config.headers.Authorization"]'],
+          // Keep credentials out of logs: incoming auth headers, and the
+          // request body/headers of failed outbound (axios) calls, which for
+          // OAuth token exchanges contain client_secret, codes and tokens.
+          paths: [
+            'req.headers.authorization',
+            'req.headers["x-api-key"]',
+            'req.headers["x-connection-token"]',
+            'req.headers.cookie',
+            'err.config.data',
+            'err.config.auth',
+            'err.config.headers.Authorization',
+            'err.config.headers.authorization',
+            'err.config.headers["x-api-key"]',
+            'err.request',
+            'err.response.config',
+            'err.response.request',
+            'trace.config.data',
+            'trace.config.headers.Authorization',
+          ],
           remove: false
         },
         transport:
