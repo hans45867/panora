@@ -104,8 +104,13 @@ export class SalesforceConnectionService extends AbstractBaseConnectionService {
           vertical: 'crm',
         },
       });
-      //reconstruct the redirect URI that was passed in the frontend it must be the same
-      const REDIRECT_URI = `${this.env.getPanoraBaseUrl()}/connections/oauth/callback`;
+      // Must match the redirect the magic link used for authorize
+      // (selfhost: the HTTPS tunnel, as the magic link sends with local_redirect_uri_in_https)
+      const REDIRECT_URI = `${
+        this.env.getDistributionMode() == 'selfhost'
+          ? this.env.getTunnelIngress()
+          : this.env.getPanoraBaseUrl()
+      }/connections/oauth/callback`;
 
       const CREDENTIALS = (await this.cService.getCredentials(
         projectId,
@@ -224,7 +229,11 @@ export class SalesforceConnectionService extends AbstractBaseConnectionService {
         },
         data: {
           access_token: this.cryptoService.encrypt(data.access_token),
-          refresh_token: this.cryptoService.encrypt(data.refresh_token),
+          // Salesforce only returns a new refresh_token when rotation is
+          // enabled; otherwise keep the one we already have.
+          ...(data.refresh_token
+            ? { refresh_token: this.cryptoService.encrypt(data.refresh_token) }
+            : {}),
           expiration_timestamp: new Date(
             new Date().getTime() + 90 * 60 * 1000, // 90 minutes in milliseconds
           ),

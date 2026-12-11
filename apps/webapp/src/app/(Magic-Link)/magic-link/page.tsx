@@ -113,10 +113,16 @@ const ProviderModal = () => {
     if (uniqueId) {
       setUniqueMagicLinkId(uniqueId);
     }
-    if (param !== null && param !== undefined) {
+    // The OAuth return URL keeps only uniqueLink (see below), so a retry from
+    // that page has no redirectIngressUri. In selfhost, fall back to the
+    // build-time tunnel ingress so the redirect still matches the OAuth app.
+    const ingress =
+      param ||
+      (config.DISTRIBUTION == "selfhost" ? config.REDIRECT_WEBHOOK_INGRESS : null);
+    if (ingress) {
       setRedirectIngressUri({
         status: true,
-        value: param,
+        value: ingress,
       });
     }
     if (typeof window !== "undefined") {

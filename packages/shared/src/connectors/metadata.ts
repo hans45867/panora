@@ -344,7 +344,8 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
         },
         primaryColor: '#01A2E0',
         options: {
-          end_user_domain: true
+          end_user_domain: true,
+          local_redirect_uri_in_https: true
         }, 
       },
       'sugarcrm': {
