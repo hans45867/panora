@@ -107,6 +107,7 @@ export class SyncService implements OnModuleInit, IBaseSync {
         const existingOffer = await this.prisma.ats_offers.findFirst({
           where: {
             remote_id: originId,
+            id_connection: connection_id,
           },
         });
 
@@ -117,7 +118,7 @@ export class SyncService implements OnModuleInit, IBaseSync {
           sent_at: offer.sent_at ?? null,
           start_date: offer.start_date ?? null,
           status: offer.status ?? null,
-          application_id: offer.application_id ?? null,
+          id_ats_application: offer.application_id,
           modified_at: new Date(),
         };
 
@@ -134,7 +135,7 @@ export class SyncService implements OnModuleInit, IBaseSync {
               ...baseData,
               id_ats_offer: uuidv4(),
               created_at: new Date(),
-              id_linked_user: linkedUserId,
+              id_connection: connection_id,
               remote_id: originId,
             },
           });
@@ -147,6 +148,14 @@ export class SyncService implements OnModuleInit, IBaseSync {
 
         if (!originId || originId === '') {
           throw new ReferenceError(`Origin id not there, found ${originId}`);
+        }
+        // ats_offers.id_ats_application is required: an offer whose application
+        // has not been synced cannot be stored yet.
+        if (!offer.application_id) {
+          this.logger.log(
+            `Skipping offer ${originId}: its application is not synced`,
+          );
+          continue;
         }
 
         const res = await updateOrCreateOffer(offer, originId);

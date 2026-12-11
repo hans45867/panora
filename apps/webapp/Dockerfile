@@ -62,7 +62,7 @@ COPY --from=builder ./app/out/full/ .
 #webapp depends on the api workspace; build it without pull-database.sh
 #(no database exists at image build time)
 RUN pnpm turbo run build --filter=@panora/shared
-RUN cd packages/api && npx prisma generate && npx nest build
+RUN cd packages/api && npx prisma generate && NODE_OPTIONS=--max-old-space-size=2304 npx nest build
 RUN cd apps/webapp && pnpm run build
 
 CMD cd /app/apps/webapp/ && pnpm run start

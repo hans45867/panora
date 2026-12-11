@@ -402,6 +402,7 @@ CREATE TABLE connector_sets
  crm_hubspot      boolean NULL,
  ats_greenhouse   boolean NULL,
  ats_workday      boolean NULL,
+ ats_bullhorn     boolean NULL,
  crm_zoho         boolean NULL,
  crm_attio        boolean NULL,
  crm_pipedrive    boolean NULL,

@@ -33,6 +33,29 @@ export const CONNECTORS_METADATA: ProvidersConfig = {
           properties: ['host', 'tenant', 'client_id', 'client_secret', 'refresh_token']
         }
       },
+      'bullhorn': {
+        urls: {
+          docsUrl: 'https://bullhorn.github.io/rest-api-docs/',
+          // Universal host: Bullhorn answers 307 to the user's data center
+          // (found from the username, which is sent along).
+          authBaseUrl: 'https://auth.bullhornstaffing.com/oauth/authorize',
+          // Per corporation: the restUrl returned by the REST login (set at connect time)
+          apiUrl: '',
+        },
+        logoPath: 'https://www.google.com/s2/favicons?domain=bullhorn.com&sz=128',
+        description: 'Sync & Create candidates, and sync job orders, submissions and placements (Bullhorn REST)',
+        authStrategy: {
+          // OAuth 2.0 authorization code, then REST login for a BhRestToken session.
+          // The API username is asked first to find the user's data center.
+          strategy: AuthStrategy.oauth2,
+          properties: ['username']
+        },
+        options: {
+          // Redirect URI goes through the HTTPS tunnel (REDIRECT_TUNNEL_INGRESS),
+          // which is what the API rebuilds when it exchanges the code.
+          local_redirect_uri_in_https: true
+        }
+      },
     },
     'crm': {
       'hubspot': {

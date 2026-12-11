@@ -3,5 +3,5 @@ export const ACCOUNTING_PROVIDERS = [];
 export const TICKETING_PROVIDERS = ['zendesk', 'front', 'jira', 'gorgias', 'gitlab', 'github', 'linear'];
 export const MARKETINGAUTOMATION_PROVIDERS = [];
 export const FILESTORAGE_PROVIDERS = ['box', 'onedrive', 'sharepoint', 'dropbox', 'googledrive'];
-export const ATS_PROVIDERS = ['greenhouse', 'workday'];
+export const ATS_PROVIDERS = ['greenhouse', 'workday', 'bullhorn'];
 export const ECOMMERCE_PROVIDERS = ['shopify', 'woocommerce', 'squarespace', 'amazon', 'webflow']; 

@@ -228,7 +228,8 @@ export class CoreSyncService {
 
   // ATS: jobs and candidates first, so applications can link to them.
   async handleAtsSync(provider: string, linkedUserId: string) {
-    for (const commonObject of ['job', 'candidate', 'application']) {
+    // offer last: Bullhorn placements resolve their application by remote id.
+    for (const commonObject of ['job', 'candidate', 'application', 'offer']) {
       try {
         await this.registry
           .getService('ats', commonObject)

@@ -10,6 +10,8 @@ import { ServiceRegistry } from './services/registry.service';
 import { SyncService } from './sync/sync.service';
 import { IngestDataService } from '@@core/@core-services/unification/ingest-data.service';
 import { AshbyService } from './services/ashby';
+import { BullhornService } from './services/bullhorn';
+import { BullhornOfferMapper } from './services/bullhorn/mappers';
 
 import { BullQueueModule } from '@@core/@core-services/queues/queue.module';
 
@@ -33,8 +35,10 @@ import { Utils } from '@ats/@lib/@utils';
     Utils,
 
     AshbyOfferMapper,
+    BullhornOfferMapper,
     /* PROVIDERS SERVICES */
     AshbyService,
+    BullhornService,
   ],
   exports: [SyncService],
 })

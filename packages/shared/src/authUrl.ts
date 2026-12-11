@@ -207,6 +207,10 @@ const handleOAuth2Url = async ({
     case 'notion':
       params += '&owner=user';
       break;
+    case 'bullhorn':
+      // The username lets Bullhorn route the sign-in to the user's data center.
+      if (dyn['0']) params += `&username=${encodeURIComponent(String(dyn['0']))}`;
+      break;
     case 'snyk':
     case 'klaviyo':
       params += `&code_challenge_method=S256&code_challenge=${dyn.codeChallenge}`;

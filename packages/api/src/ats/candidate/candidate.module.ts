@@ -12,6 +12,8 @@ import { IngestDataService } from '@@core/@core-services/unification/ingest-data
 import { AshbyService } from './services/ashby';
 import { GreenhouseService } from './services/greenhouse';
 import { WorkdayService } from './services/workday';
+import { BullhornService } from './services/bullhorn';
+import { BullhornCandidateMapper } from './services/bullhorn/mappers';
 import { WorkdayCandidateMapper } from './services/workday/mappers';
 import { GreenhouseCandidateMapper } from './services/greenhouse/mappers';
 
@@ -43,9 +45,11 @@ import { AshbyCandidateMapper } from './services/ashby/mappers';
     AshbyCandidateMapper,
     GreenhouseCandidateMapper,
     WorkdayCandidateMapper,
+    BullhornCandidateMapper,
     AshbyService,
     GreenhouseService,
     WorkdayService,
+    BullhornService,
   ],
   exports: [SyncService],
 })

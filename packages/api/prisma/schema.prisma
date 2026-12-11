@@ -941,6 +941,7 @@ model connector_sets {
   crm_hubspot                Boolean?
   ats_greenhouse             Boolean?
   ats_workday                Boolean?
+  ats_bullhorn               Boolean?
   crm_zoho                   Boolean?
   crm_attio                  Boolean?
   crm_pipedrive              Boolean?
