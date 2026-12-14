@@ -1,8 +1,3 @@
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -49,10 +44,6 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         {/* <Button variant="ghost" className="relative h-8 w-8 rounded-full"> */}
           <div className="flex p-3 hover:bg-accent items-center gap-4">
-          <Avatar className="h-8 w-8 rounded-full">
-            <AvatarImage src="/avatars/01.png" alt="@shadcn" />
-            <AvatarFallback>SC</AvatarFallback>
-          </Avatar>
           <p className="text-sm">
           {profile ? `${profile.first_name} ${profile.last_name}` : ""}
           </p>

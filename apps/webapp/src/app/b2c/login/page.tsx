@@ -97,21 +97,21 @@ export default function Page() {
                         <div className='w-[450px] space-y-8'>
                             <div>
                                 <img 
-                                    src={currentTheme === "dark" ? "/logo-panora-white-hq.png" : "/logo-panora-black.png"} 
+                                    src={currentTheme === "dark" ? "/logo-scoutm8-white.svg" : "/logo-scoutm8.svg"} 
                                     className='w-48' 
-                                    alt="Panora" 
+                                    alt="Scoutm8" 
                                 />
                             </div>
                             <div className="space-y-4">
 
                                 <h1 className="text-2xl font-bold">
-                                    Welcome to Panora
+                                    Welcome to Scoutm8 CRM Integration
                                 </h1>
                                 <p className="text-muted-foreground">
-                                    Connect your warehouse to any e-commerce platform and let AI automate data entry into your WMS &amp; ERPs. Add revenue, not complexity to your operations.
+                                    Recruitment, made simple. Spend more time in conversations and less time at your desk.
                                 </p>
                                 <p className="text-muted-foreground">
-                                    Use one unified API to manage orders across Shopify, Amazon, and more. Let AI handle your inventory updates while you focus on growth.
+                                    We help recruiters find insights and candidates, with CRM integrations for Workday, Greenhouse and more.
                                 </p>
                                 <p className="text-muted-foreground">You&apos;ll wonder how you ever managed without it.</p>
                                 <p className="text-sm text-muted-foreground">

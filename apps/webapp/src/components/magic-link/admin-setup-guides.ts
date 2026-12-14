@@ -24,10 +24,10 @@ export const ADMIN_SETUP_GUIDES: Record<string, AdminSetupGuide> = {
     adminRole: "your Workday administrator (often IT or HR systems)",
     duration: "about 15–20 minutes",
     steps: [
-      'Search for the task "Create Integration System User" and create a user for this connection, e.g. ISU_ScoutM8. Tick "Do Not Allow UI Sessions".',
+      'Search for the task "Create Integration System User" and create a user for this connection, e.g. ISU_Scoutm8. Tick "Do Not Allow UI Sessions".',
       'Create a security group of type "Integration System Security Group (Unconstrained)" and add that user to it.',
-      'Use "Maintain Permissions for Security Group" to give the group View (Get) access to the Recruiting domains for job requisitions, candidates and job applications. Add Modify (Put) if ScoutM8 should add candidates. Then run "Activate Pending Security Policy Changes".',
-      'Search for "Register API Client for Integrations". Name it ScoutM8, tick "Non-Expiring Refresh Tokens", and choose the scope (functional area) "Recruiting" (add "Staffing" if job requisitions are refused).',
+      'Use "Maintain Permissions for Security Group" to give the group View (Get) access to the Recruiting domains for job requisitions, candidates and job applications. Add Modify (Put) if Scoutm8 should add candidates. Then run "Activate Pending Security Policy Changes".',
+      'Search for "Register API Client for Integrations". Name it Scoutm8, tick "Non-Expiring Refresh Tokens", and choose the scope (functional area) "Recruiting" (add "Staffing" if job requisitions are refused).',
       'Search for "Manage Refresh Tokens for Integrations", select the user from step 1, and click "Generate New Refresh Token".',
       'Open "View API Clients", then copy the details into the fields below.',
     ],
@@ -64,7 +64,7 @@ export const ADMIN_SETUP_GUIDES: Record<string, AdminSetupGuide> = {
     duration: "about 5 minutes",
     steps: [
       "In Greenhouse, go to Configure → Dev Center → API Credentials.",
-      'Click "Create new API credentials" and choose "Harvest V3 (OAuth)". Name it ScoutM8.',
+      'Click "Create new API credentials" and choose "Harvest V3 (OAuth)". Name it Scoutm8.',
       "Allow these permissions: list candidates, create candidates, list jobs and list applications.",
       "Save, then copy the Client ID and Client secret into the fields below. The secret is shown only once.",
     ],
@@ -96,7 +96,7 @@ export function adminShareMessage(provider: string): string {
   return [
     "Hi,",
     "",
-    `We're connecting our ${name} to ScoutM8 so our recruiting data syncs automatically. Could you complete the one-time setup on this secure link? It shows step-by-step instructions and where to enter the details (${guide?.duration ?? "a few minutes"}):`,
+    `We're connecting our ${name} to Scoutm8 so our recruiting data syncs automatically. Could you complete the one-time setup on this secure link? It shows step-by-step instructions and where to enter the details (${guide?.duration ?? "a few minutes"}):`,
     "",
     adminShareLink(provider),
     "",

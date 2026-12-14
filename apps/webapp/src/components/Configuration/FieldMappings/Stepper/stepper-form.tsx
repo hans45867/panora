@@ -341,7 +341,7 @@ function SecondStepForm({setClose}: {setClose: () => void}) {
             name="attributeId"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>Panora Custom Field</FormLabel>
+                <FormLabel>Scoutm8 Custom Field</FormLabel>
                 <FormControl>
                 <Select 
                     onValueChange={field.onChange} defaultValue={field.value}

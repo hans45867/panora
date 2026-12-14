@@ -124,7 +124,7 @@ export function useColumns() {
     {
       accessorKey: "destination_field",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Panora Field Identifier" />
+        <DataTableColumnHeader column={column} title="Scoutm8 Field Identifier" />
       ),
       cell: ({ row }) => {
   

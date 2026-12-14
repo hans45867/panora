@@ -74,8 +74,8 @@ export const RootLayout = ({children}:{children:React.ReactNode}) => {
             <div className="hidden lg:block pt-5">
               <Link href='/'>
                 {theme == "light" ? 
-                  <img src="/logo-panora-black.png" className='w-14' /> : 
-                  <img src="/logo-panora-white-hq.png" className='w-14' />
+                  <img src="/scoutm8-icon.svg" alt="Scoutm8" className='w-12' /> : 
+                  <img src="/scoutm8-icon.svg" alt="Scoutm8" className='w-12' />
                 }
               </Link>
             </div>

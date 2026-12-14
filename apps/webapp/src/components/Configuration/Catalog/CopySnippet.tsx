@@ -11,7 +11,7 @@ import {
     DialogFooter,
 } from "@/components/ui/dialog"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { Copy, ExternalLink } from "lucide-react";
+import { Copy } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
@@ -27,7 +27,7 @@ export const CopySnippet = () => {
 
     const handleCopyLeft = () => {
         navigator.clipboard.writeText(
-            `<PanoraDynamicCatalogCard
+            `<Scoutm8DynamicCatalogCard
                 category={ConnectorCategory.Crm}
                 projectId={"c9a1b1f8-466d-442d-a95e-11cdd00baf49"}
                 optionalApiUrl={"https://acme.inc"}
@@ -48,7 +48,7 @@ export const CopySnippet = () => {
 
     const handleCopyRight = () => {
         navigator.clipboard.writeText(
-            `<PanoraProviderCard
+            `<Scoutm8ProviderCard
             name={"hubspot"}
             category={ConnectorCategory.Crm}
             projectId={"c9a1b1f8-466d-442d-a95e-11cdd00baf49"}
@@ -86,15 +86,6 @@ export const CopySnippet = () => {
                     <DialogTitle className="text-2xl">Catalog Widget Code</DialogTitle>
                     <DialogDescription className="text-base flex items-center gap-2">
                         Choose between importing the complete catalog or a specific connector
-                        <a 
-                            href="https://docs.panora.dev/recipes/embed-catalog" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-primary hover:underline"
-                        >
-                            Learn more in our docs
-                            <ExternalLink className="h-3 w-3" />
-                        </a>
                     </DialogDescription>
                 </DialogHeader>
 
@@ -124,7 +115,7 @@ export const CopySnippet = () => {
                             </Button>
                             <pre className="text-sm text-white overflow-x-auto p-2">
                                 <code className="grid gap-2">
-                                    <span>{`<PanoraDynamicCatalogCard`}</span>
+                                    <span>{`<Scoutm8DynamicCatalogCard`}</span>
                                     <span className="pl-4"><span className="text-green-400">category</span>{`={ConnectorCategory.Crm}`}</span>
                                     <span className="pl-4"><span className="text-blue-400">projectId</span>{`={"c9a1b1f8-466d-442d-a95e-11cdd00baf49"}`}</span>
                                     <span className="pl-4"><span className="text-rose-400">optionalApiUrl</span>{`={"https://acme.inc"}`}</span>
@@ -160,7 +151,7 @@ export const CopySnippet = () => {
                             </Button>
                             <pre className="text-sm text-white overflow-x-auto p-2">
                                 <code className="grid gap-2">
-                                    <span>{`<PanoraProviderCard`}</span>
+                                    <span>{`<Scoutm8ProviderCard`}</span>
                                     <span className="pl-4"><span className="text-green-400">name</span>{`={"hubspot"}`}</span>
                                     <span className="pl-4"><span className="text-blue-400">category</span>{`={ConnectorCategory.Crm}`}</span>
                                     <span className="pl-4"><span className="text-rose-400">projectId</span>{`={"c9a1b1f8-466d-442d-a95e-11cdd00baf49"}`}</span>

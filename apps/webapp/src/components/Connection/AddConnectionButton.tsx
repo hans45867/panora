@@ -218,7 +218,7 @@ const AddConnectionButton = ({
         <DialogHeader>
           <DialogTitle>Share this magic link with your customers</DialogTitle>
           <DialogDescription>
-            {showNewLinkedUserDialog.import ? "You can upload a sheet of your existing customers" : "Panora's Magic Link allows you to deliver an in-browser Panora Link experience and let users grant you access to their account. Send your users secure URLs to authorize their integrations in production without frontend code."}
+            {showNewLinkedUserDialog.import ? "You can upload a sheet of your existing customers" : "Scoutm8's Magic Link allows you to deliver an in-browser Scoutm8 Link experience and let users grant you access to their account. Send your users secure URLs to authorize their integrations in production without frontend code."}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>

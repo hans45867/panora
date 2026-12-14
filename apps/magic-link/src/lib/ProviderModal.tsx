@@ -404,7 +404,7 @@ const ProviderModal = () => {
           
           <div className='flex flex-col items-center px-6 pb-6'>
             <div className='flex items-center justify-center gap-2 mb-4'>
-              <img src={'https://i.postimg.cc/25G2FwWf/logo.png'} className={`w-12 h-12 ${openSuccessDialog ? "opacity-100" : "opacity-0"} transition-all duration-500 delay-200`} />
+              <img src={'/assets/scoutm8-icon.png'} alt="Scoutm8" className={`w-12 h-12 ${openSuccessDialog ? "opacity-100" : "opacity-0"} transition-all duration-500 delay-200`} />
               <ArrowLeftRight size={25} className={`${openSuccessDialog ? "opacity-100" : "opacity-0"} transition-all duration-500 delay-200`} color='gray' />
               <div className="w-12 h-12 rounded-md shadow-md overflow-hidden flex items-center justify-center bg-white">
                 <img className={`w-full h-full object-contain transition-all duration-700 delay-200 ${openSuccessDialog ? "scale-100 opacity-100" : "scale-50 opacity-0"}`} src={currentProviderLogoURL} alt={currentProvider} />

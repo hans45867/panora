@@ -24,3 +24,4 @@ const PanoraDynamicCatalogCard = ({projectId, linkedUserId, category, optionalAp
 }
 
 export {PanoraProviderCard,PanoraDynamicCatalogCard};
+export {PanoraProviderCard as Scoutm8ProviderCard, PanoraDynamicCatalogCard as Scoutm8DynamicCatalogCard};

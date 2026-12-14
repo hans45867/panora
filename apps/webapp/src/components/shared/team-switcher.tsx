@@ -7,11 +7,6 @@ import {
   PlusCircledIcon,
 } from "@radix-ui/react-icons"
 import { cn } from "@/lib/utils"
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
   Command,
@@ -155,14 +150,6 @@ export default function TeamSwitcher({ className ,projects}: TeamSwitcherProps) 
             {
                projects && projects.length > 0
                ? <>
-                  <Avatar className="mr-2 h-5 w-5">
-              <AvatarImage
-                src={`https://avatar.vercel.sh/${projects.find(p => p.id_project === idProject)?.name}.png`}
-                alt={projects.find(p => p.id_project === idProject)?.name}
-                className=""
-              />
-              <AvatarFallback>SC</AvatarFallback>
-            </Avatar>
                   {projects.find(p => p.id_project === idProject)?.name || "Selected project not found"}
                 </> : "No projects found"
             }
@@ -187,14 +174,6 @@ export default function TeamSwitcher({ className ,projects}: TeamSwitcherProps) 
                         }}
                         className="text-sm"
                       >
-                        <Avatar className="mr-2 h-5 w-5">
-                          <AvatarImage
-                            src={`https://avatar.vercel.sh/${project.name}.png`}
-                            alt={project.name}
-                            className=""
-                          />
-                          <AvatarFallback>SC</AvatarFallback>
-                        </Avatar>
                         {project.name}
                         <CheckIcon
                           className={cn(

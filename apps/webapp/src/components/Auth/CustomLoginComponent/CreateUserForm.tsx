@@ -235,11 +235,11 @@ const CreateUserForm = () => {
                                     <div className="space-y-1 leading-none">
                                         <FormLabel>
                                             I accept the{" "}
-                                            <Link href="https://panora.dev/terms" target="_blank" className="underline">
+                                            <Link href="https://www.scoutm8.com/terms" target="_blank" className="underline">
                                                 Terms of Service
                                             </Link>
                                             {" "}and{" "}
-                                            <Link href="https://panora.dev/privacy" target="_blank" className="underline">
+                                            <Link href="https://www.scoutm8.com/privacy-policy" target="_blank" className="underline">
                                                 Privacy Policy
                                             </Link>
                                         </FormLabel>

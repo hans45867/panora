@@ -159,7 +159,7 @@ export default function Page() {
           description={
             <>
               Create a key that unlocks full API access to this project. 
-              <a href="https://docs.panora.dev/core-concepts/auth#learn-how-to-generate-your-api-keys-and-catch-connection-tokens" target="_blank" rel="noopener noreferrer"> More details in <strong>our documentation</strong></a>.
+
             </>
           }
           />

@@ -134,7 +134,7 @@ const AddWebhook = () => {
                     <CardHeader>
                         <CardTitle>Create a webhook</CardTitle>
                         <CardDescription>
-                        Set up your webhook endpoint to receive live events from Panora.
+                        Set up your webhook endpoint to receive live events from Scoutm8.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="grid gap-4">

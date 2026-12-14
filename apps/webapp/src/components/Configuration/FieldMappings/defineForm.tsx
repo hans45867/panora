@@ -117,8 +117,7 @@ export function DefineForm({ onClose }: {onClose: () => void}) {
         <CardHeader>
         <CardTitle>Define a custom field</CardTitle>
         <CardDescription>
-            Create a custom field in Panora to extend our unified objects. Once done, you can map this field to existing fields in your end-user's software. Find details in
-            <a href="https://docs.panora.dev/core-concepts/custom-fields" target="_blank" rel="noopener noreferrer"><strong> documentation</strong></a>.
+            Create a custom field in Scoutm8 to extend our unified objects. Once done, you can map this field to existing fields in your end-user's software.
         </CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">

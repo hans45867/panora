@@ -1,6 +1,6 @@
 'use client'
 
-import { BookOpen, ExternalLink, KeyRound, Scroll, Settings2, Share2, SquareGantt } from "lucide-react";
+import { ExternalLink, KeyRound, Scroll, Settings2, Share2, SquareGantt } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { LucideIcon } from "lucide-react";
@@ -32,12 +32,6 @@ const items: NavItem[] = [
     title: "API Keys",
     href: "api-keys",
     icon: KeyRound
-  },
-  {
-    title: "Docs",
-    href: "https://docs.panora.dev/",
-    icon: BookOpen,
-    isExternal: true
   }
 ];
 

@@ -8,12 +8,12 @@ import {ThemeProvider} from '@/components/Nav/theme-provider'
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Panora",
-  description: "Unified API",
+  title: "Scoutm8 CRM Integration",
+  description: "Recruitment, made simple.",
   icons: {
     icon: [
       {
-        url: '/logo.png',
+        url: '/scoutm8-icon.png',
         type: 'image/png',
       }
     ]

@@ -136,7 +136,7 @@ export function MapForm({ onClose, fieldToMap }: {onClose: () => void; fieldToMa
     <CardHeader>
         <CardTitle>Map Field</CardTitle>
         <CardDescription>
-        Field Mapping allows you to map data from your users' platforms to custom fields on your Panora Unified Models.
+        Field Mapping allows you to map data from your users' platforms to custom fields on your Scoutm8 Unified Models.
         </CardDescription>
     </CardHeader>
     <CardContent className="space-y-2">
@@ -146,7 +146,7 @@ export function MapForm({ onClose, fieldToMap }: {onClose: () => void; fieldToMa
             name="attributeId"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>Panora Custom Field</FormLabel>
+                <FormLabel>Scoutm8 Custom Field</FormLabel>
                 <FormControl>
                 <Select 
                     onValueChange={field.onChange} defaultValue={field.value}

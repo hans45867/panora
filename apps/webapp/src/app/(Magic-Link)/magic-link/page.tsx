@@ -30,7 +30,7 @@ import {
 } from "@panora/shared/src";
 import { categoriesVerticals } from "@panora/shared/src/categories";
 
-// ScoutM8 only offers CRM and ATS connectors on the magic link.
+// Scoutm8 only offers CRM and ATS connectors on the magic link.
 const MAGIC_LINK_VERTICALS = ["crm", "ats"];
 import { ArrowLeft, ArrowLeftRight, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -591,7 +591,8 @@ const ProviderModal = () => {
           <div className="flex flex-col items-center px-6 pb-6">
             <div className="flex items-center justify-center gap-2 mb-4">
               <img
-                src={"https://i.postimg.cc/25G2FwWf/logo.png"}
+                src={"/scoutm8-icon.png"}
+                alt="Scoutm8"
                 className={`w-12 h-12 ${
                   openSuccessDialog ? "opacity-100" : "opacity-0"
                 } transition-all duration-500 delay-200`}
